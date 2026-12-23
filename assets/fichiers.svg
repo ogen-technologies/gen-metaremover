@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 440" fill="none">
+  <defs>
+    <linearGradient id="spine" x2=".2" y2="1">
+      <stop stop-color="#83e9ff"/><stop offset=".25" stop-color="#368fff"/><stop offset="1" stop-color="#133078"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#adcaff"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#368cf5"/><stop offset=".42" stop-color="#a1daff"/><stop offset=".64" stop-color="#ffdcab"/>
+    </linearGradient>
+    <linearGradient id="mount" x2="1" y2=".2">
+      <stop stop-color="#4795ff"/><stop offset="1" stop-color="#0d3a9d"/>
+    </linearGradient>
+    <linearGradient id="sound" x1="0" x2="1" y2="1">
+      <stop stop-color="#6bf4d6"/><stop offset=".46" stop-color="#20bacb"/><stop offset="1" stop-color="#2250b0"/>
+    </linearGradient>
+    <linearGradient id="film" x1=".85" x2=".15" y2="1">
+      <stop stop-color="#efb2ff"/><stop offset=".32" stop-color="#aa7dfb"/><stop offset=".69" stop-color="#6258e0"/><stop offset="1" stop-color="#4438a3"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2=".45">
+      <stop stop-color="#fff"/><stop offset=".53" stop-color="#c1f1ff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2="0">
+      <stop stop-color="#a4ebff"/><stop offset=".035" stop-color="#3d93ff"/><stop offset=".15" stop-color="#255abc"/>
+      <stop offset=".78" stop-color="#2249d6"/><stop offset=".965" stop-color="#629dff"/><stop offset="1" stop-color="#d4e4ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".12" x2=".72" y2="1">
+      <stop stop-color="#b2f3ff" stop-opacity=".92"/><stop offset=".27" stop-color="#60bdff" stop-opacity=".9"/>
+      <stop offset=".67" stop-color="#3f86ff" stop-opacity=".86"/><stop offset="1" stop-color="#2955e6" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" x2="1" y1=".4" y2=".6">
+      <stop stop-color="#e7ffff" stop-opacity=".65"/><stop offset=".15" stop-color="#b2ffff" stop-opacity=".12"/>
+      <stop offset=".63" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#dedaff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#a7eaff" stop-opacity=".49"/>
+    </linearGradient>
+    <linearGradient id="polish" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".16" stop-color="#8edfff"/><stop offset=".75" stop-color="#e3fbff" stop-opacity=".18"/><stop offset="1" stop-color="#95cfff"/>
+    </linearGradient>
+    <linearGradient id="ink" x2=".42" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#d8efff"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#369dff" stop-opacity=".51"/><stop offset="1" stop-color="#395bf9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#031344" stop-opacity=".55"/><stop offset="1" stop-color="#071769" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-15C2-3 3-2 14 0 3 2 2 3 0 15-2 3-3 2-14 0-3-2-2-3 0-15Z"/>
+    <path id="folder" d="M110 202q-20 0-17 21l17 116q3 26 30 26h255q26 0 29-26l15-91q4-23-20-23H235q-10 0-17-7l-9-9q-7-7-18-7Z"/>
+    <path id="up" d="M0 10v-42m-17 17L0-32l17 17M-31 6v11q0 9 9 9h44q9 0 9-9V6"/>
+    <clipPath id="frame"><rect x="7" y="7" width="147" height="148" rx="14"/></clipPath>
+  </defs>
+
+  <ellipse cx="268" cy="248" rx="258" ry="182" fill="url(#aura)"/>
+  <ellipse cx="274" cy="385" rx="176" ry="31" fill="url(#shadow)"/>
+  <g transform="rotate(-5 269 220)">
+    <path d="M122 316 98 163q0-24 23-24h83q12 0 19 7l13 12q5 5 15 5h160q22 0 21 24l-12 139Z"
+          fill="url(#spine)" stroke="#aae7ff" stroke-width="1.5"/>
+    <!-- Carte audio -->
+    <g transform="translate(195 55) rotate(4 83 105)">
+      <rect y="6" width="168" height="215" rx="23" fill="#087eac"/>
+      <rect width="168" height="212" rx="23" fill="url(#sound)" stroke="url(#rim)" stroke-width="2"/>
+      <path d="M2 91Q78 22 161 7Q155 1 144 1H24Q1 1 1 24Z" fill="#feffff" opacity=".1"/>
+      <path d="M25 67v6m8-14v22m8-36v50m8-36v22m8-31v40m8-58v76m8-60v44m8-34v24m8-30v36m8-49v62m8-51v40m8-29v18m8-24v30m8-40v50m8-36v22m8-16v10"
+            stroke="#efffff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M33 176C66 101 109 122 167 72V206H35Z" fill="#164195" opacity=".13"/>
+    </g>
+    <!-- Tirage photo -->
+    <g transform="translate(100 96) rotate(-12 80 96)">
+      <rect y="5" width="161" height="187" rx="20" fill="#779ee4"/>
+      <rect width="161" height="187" rx="20" fill="url(#paper)" stroke="#e4faff" stroke-width="1.5"/>
+      <g clip-path="url(#frame)">
+        <path fill="url(#sky)" d="M7 7h147v148H7z"/>
+        <circle cx="53" cy="49" r="17" fill="#fff5c1"/>
+        <path d="M7 44h34q0-5-7-5-8-12-19-3H7ZM99 59h54V45q-12-3-17 5-9-3-14 3-14-2-23 6Z" fill="white" opacity=".62"/>
+        <path d="m-2 84 36-25 34 31 64-35 33 23v87H-2" fill="#79b5f1"/>
+        <path d="m-8 140 41-53 13 4 41-45q4-5 9 1l63 72v44H-8" fill="url(#mount)"/>
+        <path d="M56 80 87 46q4-5 9 1l33 38-23-11-7 6-14-16-11 13-3-6Z" fill="#f3fbff"/>
+        <path d="M90 61 74 119l-57 28-38-11 55-51 12 6 22-18Z" fill="#447bed" opacity=".65"/>
+        <path d="m7 75 78 57 70-41v72H7" fill="#163a93"/>
+        <path d="m7 74 57 52-57 6Z" fill="#2453bf"/>
+      </g>
+    </g>
+    <!-- Carte vidéo -->
+    <g transform="translate(302 119) rotate(19 72 88)">
+      <rect y="6" width="144" height="180" rx="22" fill="#483fb5"/>
+      <rect width="144" height="180" rx="22" fill="url(#film)" stroke="url(#rim)" stroke-width="2"/>
+      <path d="M1 22Q2 1 23 1h98q22 0 22 24V52Q85 12 1 94Z" fill="#ffffff" opacity=".12"/>
+      <circle cx="74" cy="57" r="31" fill="#eee2ff" fill-opacity=".12" stroke="white" stroke-opacity=".82" stroke-width="3"/>
+      <path d="M66 44q0-4 4-2l20 12q4 3 0 6L70 72q-4 2-4-2Z" fill="#fff"/>
+    </g>
+    <!-- Pochette et reflets -->
+    <use xlink:href="#folder" y="7" fill="url(#edge)"/>
+    <use xlink:href="#folder" y="2" fill="url(#spine)"/>
+    <use xlink:href="#folder" fill="url(#glass)" stroke="url(#polish)" stroke-width="2"/>
+    <use xlink:href="#folder" fill="url(#reflection)"/>
+    <path d="M101 211q4-5 12-5h77q11 0 18 7l9 9q7 7 18 7h183q9 0 13 5" stroke="url(#rim)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M117 335q1 23 29 23h248q18 0 22-14" stroke="#abd3ff" stroke-width="1.5" opacity=".35"/>
+    <g transform="translate(268 294)" stroke-linejoin="round" stroke-linecap="round">
+      <use xlink:href="#up" y="3" stroke="#1757bb" stroke-opacity=".4" stroke-width="10"/>
+      <use xlink:href="#up" stroke="url(#ink)" stroke-width="9"/>
+    </g>
+  </g>
+
+  <g fill="#91d3ff">
+    <use xlink:href="#star" transform="translate(107 85) scale(.8)"/>
+    <use xlink:href="#star" transform="translate(422 81) scale(1.13)"/>
+    <use xlink:href="#star" transform="translate(472 278) scale(.8)"/>
+    <use xlink:href="#star" transform="translate(73 308) scale(.55)"/>
+    <circle cx="405" cy="98" r="3"/><circle cx="482" cy="245" r="2"/><circle cx="48" cy="212" r="3.5"/>
+  </g>
+  <g fill="#fff">
+    <use xlink:href="#star" transform="translate(122 223) scale(1.25)"/>
+    <use xlink:href="#star" transform="translate(390 215) scale(.9)"/>
+    <use xlink:href="#star" transform="translate(211 81) scale(.6)"/>
+  </g>
+</svg>

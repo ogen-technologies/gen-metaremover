@@ -1,0 +1,35 @@
+@mixin opaque {
+  --color-panel: var(--color-panel-solid);
+  --color-glass-sheet: var(--color-panel-solid);
+  --background-stage: var(--color-panel-solid);
+  --background-app: none;
+  --shadow-glass: none;
+  .app-dialog, .actions { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .drop::before { display: none; }
+}
+
+@layer utilities {
+  [hidden] { display: none !important; }
+  .uix-theme[data-performance='true'] { @include opaque; }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .uix-theme { @include opaque; }
+  }
+  @media (prefers-contrast: more) {
+    .uix-theme {
+      --color-muted: var(--color-text);
+      --color-dim: var(--color-text);
+      --color-border: currentColor;
+      --color-border-subtle: currentColor;
+    }
+  }
+  @media (forced-colors: active) {
+    * { scrollbar-color: auto; }
+    .uix-theme input[type='checkbox'] { appearance: auto; display: inline-block; }
+    .uix-theme input[type='checkbox']::after { display: none; }
+    .field.marked { border-left: 4px solid Highlight; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none; transition: none; }
+    .drop .illustration, .sample > svg, button, a { transform: none; }
+  }
+}

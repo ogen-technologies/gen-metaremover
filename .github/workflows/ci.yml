@@ -1,0 +1,48 @@
+name: Vérifications
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Installer les outils de test
+        id: install
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil
+          npm ci --ignore-scripts --no-audit
+
+      - name: Vérifier que les fichiers publiés sont reproductibles
+        run: |
+          git ls-files --error-unmatch app.css gen-metaclean.html
+          npm run build
+          git diff --exit-code --stat -- app.css gen-metaclean.html
+
+      - name: Tester les interactions, les médias et les archives
+        run: npm test
+
+      - name: Tester les deux versions de l’application dans Chromium
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npm run test:browser
+
+      - name: Vérifier les dépendances de développement
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm audit --audit-level=high

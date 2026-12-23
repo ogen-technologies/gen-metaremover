@@ -1,0 +1,67 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  button, input, select { font: inherit; color: inherit; }
+  button, a, summary { cursor: pointer; touch-action: manipulation; }
+  button { border: none; background: none; padding: 0; }
+  button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+  img, video, audio { display: block; max-width: 100%; }
+  svg {
+    display: block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .icons { position: absolute; width: 0; height: 0; overflow: hidden; }
+}
+
+@each $family, $file, $range in ('DM Sans Variable', 'dm-sans', 100 1000), ('Manrope Variable', 'manrope', 200 800) {
+  @font-face {
+    font-family: $family;
+    font-style: normal;
+    font-display: swap;
+    font-weight: $range;
+    src: url('assets/#{$file}.woff2') format('woff2');
+  }
+}
+
+@layer base {
+  .uix-theme {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font: 400 14px/1.5 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(23px, 2.2vw, 28px); }
+  h2 { font-size: 20px; }
+  strong, b { font-weight: 650; }
+  button, a {
+    transition: color var(--motion-fast), background-color var(--motion-fast),
+      border-color var(--motion-fast), transform var(--motion-fast) var(--ease-out);
+  }
+  :disabled { opacity: .53; cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  :where(h1,h2)[tabindex='-1']:focus { outline: none; }
+  ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-scrollbar) transparent; }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+}

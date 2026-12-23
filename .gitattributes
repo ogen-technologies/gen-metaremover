@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.png binary
+*.woff2 binary
+
+# Garder le fichier autonome et le CSS disponibles dès le clonage.
+/app.css linguist-generated=true
+/gen-metaclean.html linguist-generated=true
+/assets/exemples.js linguist-generated=true

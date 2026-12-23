@@ -1,0 +1,137 @@
+@use '../foundation/mixins' as *;
+
+@layer components {
+  .app-dialog {
+    @include glass-blur;
+    --dialog-start: translateY(12px) scale(.98);
+    --dialog-space: 32px;
+    position: fixed;
+    width: min(510px, calc(100vw - 32px));
+    max-height: calc(var(--app-viewport-height) - 48px);
+    max-width: none;
+    padding: 0;
+    background: var(--color-glass-sheet);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-modal);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+    color: var(--color-text);
+    &::backdrop { background: var(--color-overlay); }
+    &[open] { animation: sheet-in var(--motion-sheet) var(--ease-sheet); }
+    h2 { font-size: 24px; flex: none; }
+    h3 { font: 650 15px/1.5 var(--font-body); letter-spacing: -.01em; }
+    p { color: var(--color-muted); line-height: 1.65; }
+    ul { margin-block: 16px; }
+    li + li { border-top: 1px solid var(--color-border-subtle); }
+    &:has(.dialog-close) h2 { padding-right: 32px; }
+  }
+  @keyframes sheet-in { from { opacity: 0; transform: var(--dialog-start); } }
+  .dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-height: inherit;
+    padding: var(--dialog-space);
+  }
+  .dialog-body {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    margin: -6px;
+  }
+  .dialog-close { position: absolute; top: 12px; right: 12px; }
+  .dialog-actions, .dialog-footer {
+    display: flex;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+  .dialog-actions { justify-content: space-between; align-items: center; }
+  .dialog-footer { flex-direction: column; }
+  #help-dialog {
+    width: min(600px, calc(100vw - 32px));
+    #app-version { font: 550 14px/1.5 var(--font-body); letter-spacing: normal; color: var(--color-muted); }
+    h3 + p { margin-top: 5px; }
+    p + p { margin-top: 12px; }
+    p + h3 { margin-top: 24px; }
+    .private-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding-top: var(--space-4);
+      margin-top: var(--space-6);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-live);
+    }
+  }
+  #loading, #success {
+    text-align: center;
+    h2 { padding-inline: 24px; }
+  }
+  #loading {
+    .small-button { align-self: center; }
+    progress {
+      width: 100%;
+      height: 7px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--color-hover);
+      overflow: hidden;
+      accent-color: var(--color-accent);
+      &::-webkit-progress-bar { background-color: transparent; }
+      &::-webkit-progress-value { background: var(--color-accent); }
+      &::-moz-progress-bar { background: var(--color-accent); }
+    }
+  }
+  #folder-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: 10px;
+    text-align: left;
+    strong { flex: none; color: var(--color-live); }
+    .danger { color: var(--color-danger); }
+  }
+  #folder-list:empty { display: none; }
+  #replace-warning { color: var(--color-warning); margin-top: 12px; }
+  #summary { white-space: pre-line; }
+  #separate-links .text-button { justify-content: start; width: 100%; text-align: left; }
+  #download-again { margin-top: 12px; }
+  .success-icon {
+    display: grid;
+    place-items: center;
+    background: var(--color-live-soft);
+    color: var(--color-live);
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 16px;
+    svg { width: 26px; height: 26px; }
+  }
+  @media (max-width: 700px) {
+    .app-dialog {
+      --dialog-space: 24px;
+      --dialog-start: translateY(36px);
+      inset: auto max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      width: auto;
+      max-height: calc(var(--app-viewport-height) - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      margin: 0;
+      h2 { font-size: 22px; }
+    }
+    #help-dialog { width: auto; }
+    .dialog-close { top: 12px; right: 8px; }
+  }
+  @media (max-width: 450px) {
+    .dialog-actions { flex-direction: column; align-items: stretch; }
+    .dialog-content { gap: var(--space-4); }
+  }
+  @media (max-height: 500px) {
+    .app-dialog { --dialog-space: 16px; h2 { font-size: 19px; } }
+    .dialog-close { top: 5px; }
+    .dialog-content { gap: var(--space-3); }
+    .dialog-footer, .dialog-actions { flex-direction: row; align-items: center; justify-content: space-evenly; }
+    .success-icon { display: none; }
+    #loading .dialog-content { overflow-y: auto; }
+    #loading progress { flex-shrink: 0; }
+  }
+}

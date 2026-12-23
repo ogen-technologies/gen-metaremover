@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr" class="uix-theme" data-design="ogen" data-theme="dark" data-appearance="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="gen-metaclean">
+  <meta name="application-version" content="1.0.0">
+  <title>gen-metaclean — Nettoyer les métadonnées</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/logo.svg">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="engine/core.js"></script>
+  <script defer src="engine/metadata.js"></script>
+  <script defer src="engine/images.js"></script>
+  <script defer src="engine/mp3.js"></script>
+  <script defer src="engine/wave.js"></script>
+  <script defer src="engine/webm.js"></script>
+  <script defer src="engine/batch.js"></script>
+  <script defer src="assets/exemples.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.4c-1.6 1-1.6 1.3-1.6 2.1M12 17h.01"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3a9 9 0 1 0 9.9 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></symbol>
+    <symbol id="picture" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M2 10v3"></path><path d="M6 6v11"></path><path d="M10 3v18"></path><path d="M14 8v7"></path><path d="M18 5v13"></path><path d="M22 10v3"></path></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"></circle><rect x="3" y="10" width="18" height="12" rx="2"></rect><path d="M7 10V7a5 5 0 0 1 10 0v3"></path></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 5v6h6m-6 0a8.6 8.6 0 1 1 2.2 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle></symbol>
+    <symbol id="fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M14 17H5"></path><path d="M19 7h-9"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></symbol>
+    <symbol id="expand-list" viewBox="0 0 24 24"><path d="m7 8 5-5 5 5M7 16l5 5 5-5"/></symbol>
+    <symbol id="fold-list" viewBox="0 0 24 24"><path d="m7 4 5 5 5-5M7 20l5-5 5 5"/></symbol>
+    <symbol id="caption" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 11h18M8 16h3"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="brand"><img src="assets/logo.svg" width="38" height="38" alt="">gen-metaclean</div>
+    <div class="tools">
+      <span class="local"><svg aria-hidden="true"><use href="#shield"/></svg>100 % local</span>
+      <button id="open-help" class="text-button" aria-label="Aide" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#help"/></svg><span>Aide</span></button>
+      <button id="theme" class="icon-button" aria-label="Activer le thème clair" title="Activer le thème clair"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    </div>
+  </header>
+  <input id="file" type="file" multiple hidden accept=".jpg,.jpeg,.png,.mp3,.wav,.webm,image/jpeg,image/png,audio/wav,audio/mpeg,video/webm,audio/webm">
+  <main>
+    <div id="error" class="feedback-card" role="alert" data-tone="danger" hidden>
+      <svg aria-hidden="true"><use href="#alert"/></svg><span></span><button aria-label="Fermer le message" class="icon-button"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <section id="home" class="home" aria-labelledby="headline">
+      <div id="drop" class="drop">
+        <div class="intro">
+          <h1 id="headline">Nettoyer les <span>métadonnées</span></h1>
+          <p class="lead">Importez vos fichiers, choisissez les données à retirer et téléchargez les copies nettoyées.</p>
+          <div class="import-actions">
+            <button class="primary-button" id="browse" aria-describedby="formats"><svg aria-hidden="true"><use href="#upload"/></svg>Importer des fichiers</button>
+            <span id="drop-title">ou glissez-les ici</span>
+          </div>
+          <div class="formats" id="formats" role="group" aria-label="Formats acceptés">
+            <span><svg aria-hidden="true"><use href="#picture"/></svg>JPG, JPEG, PNG</span>
+            <span><svg aria-hidden="true"><use href="#music"/></svg>MP3, WAV</span>
+            <span><svg aria-hidden="true"><use href="#video"/></svg>WebM</span>
+          </div>
+        </div>
+        <div class="artwork" aria-hidden="true">
+          <img class="illustration" src="assets/fichiers.svg" alt="" width="540" height="440" draggable="false">
+        </div>
+      </div>
+      <section class="samples" aria-labelledby="samples-title">
+        <div class="samples-head">
+          <h2 id="samples-title">Fichiers d’exemple</h2>
+          <button data-example="batch" class="text-button"><svg aria-hidden="true"><use href="#stack"/></svg>Ouvrir les 3 fichiers</button>
+        </div>
+        <div class="sample-list">
+          <button data-example="image" class="sample">
+            <span class="cover"><img id="sample-preview" width="60" height="60" alt=""></span>
+            <span class="sample-info"><strong>Image</strong><small></small></span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button data-example="audio" class="sample">
+            <span class="cover"><svg aria-hidden="true"><use href="#music"/></svg></span>
+            <span class="sample-info"><strong>Audio</strong><small></small></span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button data-example="video" class="sample">
+            <span class="cover"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M13 10.7q0-1.6 1.4-.7l8.4 5.2q1.2.8 0 1.6L14.4 22q-1.4.9-1.4-.7Z" stroke="none" fill="currentColor"/></svg></span>
+            <span class="sample-info"><strong>Vidéo</strong><small></small></span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </section>
+      <p class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Vos fichiers restent sur cet appareil. Aucun envoi vers un serveur.</p>
+      <noscript>Activez JavaScript dans votre navigateur pour analyser vos fichiers localement.</noscript>
+    </section>
+    <section id="editor" class="editor" hidden aria-labelledby="editor-title">
+      <header class="editor-head">
+        <div>
+          <h1 id="editor-title" tabindex="-1" aria-describedby="overview">Données à supprimer</h1>
+          <p id="overview"></p>
+        </div>
+        <div class="workspace-nav">
+          <button class="text-button" id="back-button"><svg aria-hidden="true"><use href="#undo"/></svg>Recommencer</button>
+          <button class="small-button" id="add-files"><svg aria-hidden="true"><use href="#plus"/></svg>Ajouter des fichiers</button>
+        </div>
+      </header>
+      <div class="workspace">
+        <section class="panel choices" aria-label="Choisir les métadonnées à supprimer">
+          <div id="selection-tools">
+            <div class="toolbar">
+              <label class="check-line select-all">
+                <input type="checkbox" id="batch-all"><span id="select-label">Tout sélectionner</span>
+              </label>
+              <div class="view-tools">
+                <button class="text-button" id="expand-all" aria-controls="field-list" aria-expanded="false">
+                  <svg aria-hidden="true"><use href="#expand-list"/></svg><span>Tout déplier</span>
+                </button>
+                <button class="icon-button" id="show-filters" aria-label="Rechercher et filtrer" title="Rechercher et filtrer" aria-expanded="false" aria-controls="filters">
+                  <svg aria-hidden="true"><use href="#search"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="filters" hidden>
+              <label class="input-wrapper">
+                <svg aria-hidden="true"><use href="#search"/></svg>
+                <input id="query" type="search" placeholder="Champ ou valeur…" aria-label="Rechercher un champ ou une valeur" autocomplete="off">
+              </label>
+              <div class="filter-options">
+                <select id="group" class="standalone-input" aria-label="Filtrer par groupe de métadonnées"></select>
+                <select id="file-filter" class="standalone-input" aria-label="Filtrer par fichier"></select>
+              </div>
+              <div class="filter-status">
+                <span id="match-count" role="status"></span>
+                <button id="clear-filters" class="text-button">Effacer les filtres</button>
+              </div>
+            </div>
+          </div>
+          <div id="field-list"></div>
+        </section>
+
+        <aside aria-label="Fichiers importés">
+          <details class="panel queue" id="queue" open>
+            <summary>
+              <span id="file-count"></span><bdi id="compact-names"></bdi><span id="file-size"></span>
+              <svg aria-hidden="true"><use href="#chevron"/></svg>
+            </summary>
+            <ul id="file-list" aria-label="Aperçu et options de chaque fichier"></ul>
+          </details>
+          <p class="note"><svg aria-hidden="true"><use href="#shield"/></svg><span id="batch-note"></span></p>
+        </aside>
+      </div>
+      <footer class="actions">
+        <details id="batch-warning" class="feedback-card" data-tone="warning" hidden>
+          <summary><svg aria-hidden="true"><use href="#alert"/></svg><span>Points à vérifier avant l’export</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+          <ul id="effects"></ul>
+        </details>
+        <div class="action-row">
+          <div class="selection" role="status" aria-atomic="true">
+            <strong id="counter"></strong>
+            <span id="batch-summary"></span>
+          </div>
+          <button class="text-button" id="reset" hidden>Tout désélectionner</button>
+          <div class="download-actions">
+            <button type="button" class="primary-button" id="batch-export" disabled><svg aria-hidden="true"><use href="#download"/></svg><span></span></button>
+            <button class="icon-button" id="more-outputs" aria-label="Autres options d’export" title="Autres options d’export" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#chevron"/></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="app-dialog" id="outputs-dialog" aria-labelledby="outputs-title">
+    <div class="dialog-content">
+      <button class="icon-button dialog-close close" aria-label="Fermer"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="outputs-title" tabindex="-1" autofocus>Autres options d’export</h2>
+      <div class="dialog-body">
+        <div id="separate-option">
+          <button id="separate" class="small-button"><svg aria-hidden="true"><use href="#download"/></svg>Télécharger séparément</button>
+          <p>Un téléchargement par fichier. Le navigateur peut demander votre accord.</p>
+        </div>
+        <div id="folder-option">
+          <button id="save-folder" class="small-button"><svg aria-hidden="true"><use href="#folder"/></svg>Enregistrer dans un dossier…</button>
+          <p>Créez des copies ou choisissez le dossier d’origine pour remplacer les fichiers après confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="app-dialog" id="file-dialog" aria-labelledby="filename">
+    <div class="dialog-content">
+      <button class="icon-button dialog-close close" aria-label="Fermer l’aperçu"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="filename" dir="auto" tabindex="-1" autofocus></h2>
+      <div class="dialog-body">
+        <div id="preview"></div>
+        <p id="file-summary"></p>
+        <p id="source-name" hidden></p>
+        <details id="technical">
+          <summary><svg aria-hidden="true"><use href="#lock"/></svg>Données techniques<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+          <p>Les paramètres de lecture sont conservés. Le système attribue à la copie sa propre date de modification.</p>
+          <dl id="facts"></dl>
+        </details>
+        <label class="check-line file-all"><input type="checkbox" id="all"><span>Sélectionner tous les champs de ce fichier</span></label>
+        <p id="file-selection" role="status"></p>
+        <p id="warnings" class="feedback-card" data-tone="warning" hidden></p>
+      </div>
+      <div class="dialog-footer">
+        <button class="primary-button" id="see-fields">Voir les champs de ce fichier</button>
+        <button class="small-button" id="export"><svg aria-hidden="true"><use href="#download"/></svg>Télécharger ce fichier</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="drag-message" role="status" hidden><svg aria-hidden="true"><use href="#upload"/></svg>Déposez vos fichiers pour les ajouter</div>
+  <dialog class="app-dialog" id="loading" aria-labelledby="progress">
+    <div class="dialog-content">
+      <h2 id="progress" tabindex="-1" autofocus>Analyse en cours…</h2>
+      <p id="progress-detail" role="status"></p>
+      <progress id="progress-bar" max="1" value="0" aria-label="Progression du traitement"></progress>
+      <button class="small-button" id="abort">Annuler</button>
+    </div>
+  </dialog>
+  <dialog class="app-dialog" id="folder-dialog" aria-labelledby="folder-title" aria-describedby="folder-summary">
+    <div class="dialog-content">
+      <h2 id="folder-title">Enregistrer le lot</h2>
+      <div class="dialog-body">
+        <p id="folder-summary"></p>
+        <p id="replace-warning" class="feedback-card" data-tone="warning" hidden></p>
+        <ul id="folder-list"></ul>
+      </div>
+      <div class="dialog-actions">
+        <button id="cancel-folder" class="small-button" autofocus>Annuler</button>
+        <button id="confirm-folder" class="primary-button">Enregistrer</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="app-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-content">
+      <button class="icon-button dialog-close close" aria-label="Fermer l’aide"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="help-title" tabindex="-1" autofocus>gen-metaclean <small id="app-version">v1.0.0</small></h2>
+      <div class="dialog-body">
+        <h3>Importer les fichiers</h3>
+        <p>Choisissez ou déposez vos images, sons et vidéos. Vous pouvez en ajouter à tout moment. Les nouveaux fichiers arrivent sans sélection. La croix les retire de la liste sans les effacer du disque.</p>
+        <h3>Cocher les données à supprimer</h3>
+        <p>Chaque catégorie réunit les champs de tous les fichiers. Cochez une catégorie ou utilisez « Tout sélectionner ». Un tiret indique une sélection partielle. Les champs non cochés restent dans les copies.</p>
+        <p>Dépliez une catégorie ou choisissez « Tout déplier » pour lire les valeurs et affiner la sélection. La loupe filtre par champ, valeur, groupe ou fichier. Pendant une recherche, les cases agissent sur les résultats visibles et ceux des pages suivantes. Les choix hors filtre restent actifs.</p>
+        <p>Ouvrez un fichier pour le prévisualiser, lire ses données techniques ou le télécharger seul.</p>
+        <h3>Télécharger les copies</h3>
+        <p>Le téléchargement retire les champs cochés et vérifie chaque copie modifiée. À partir de deux fichiers, le ZIP inclut aussi les fichiers inchangés. Les noms identiques sont numérotés.</p>
+        <p>La flèche à côté du téléchargement permet de récupérer les fichiers séparément ou, si le navigateur le permet, de les enregistrer dans un dossier. Le remplacement des originaux demande confirmation et reste définitif.</p>
+        <h3>Que reste-t-il dans le fichier ?</h3>
+        <p>Les données techniques nécessaires à la lecture sont conservées. Les blocs privés, les miniatures et les pochettes sont parfois traités en entier. Si vous les conservez, leurs données internes restent présentes. Des données propriétaires ou dissimulées dans le contenu lui-même peuvent échapper à la détection. Les dates du système de fichiers sont gérées par Ubuntu.</p>
+        <p class="private-line"><svg aria-hidden="true"><use href="#shield"/></svg>Tout se passe dans votre navigateur. Aucun fichier n’est envoyé.</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="app-dialog" id="success" aria-labelledby="success-title">
+    <div class="dialog-content">
+      <button class="icon-button dialog-close close" aria-label="Fermer"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="success-title" tabindex="-1" autofocus>Copie vérifiée</h2>
+      <div class="dialog-body">
+        <div class="success-icon"><svg aria-hidden="true"><use href="#check"/></svg></div>
+        <p id="summary"></p>
+        <ul id="separate-links" hidden aria-label="Téléchargements individuels"></ul>
+        <a id="download-again" class="text-button"><svg aria-hidden="true"><use href="#download"/></svg>Télécharger à nouveau</a>
+      </div>
+      <div class="dialog-footer">
+        <button class="primary-button" id="show-copy">Examiner la copie</button>
+        <button class="text-button" id="new-file">Changer de fichier</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

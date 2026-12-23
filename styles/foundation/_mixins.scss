@@ -1,0 +1,10 @@
+@mixin glass-blur {
+  @supports (backdrop-filter: blur(1px)) {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+  }
+}
+@mixin inset-focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}

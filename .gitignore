@@ -1,0 +1,44 @@
+# Dépendances et caches locaux
+node_modules/
+.npm/
+.sass-cache/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Résultats des tests et téléchargements
+test-results/
+playwright-report/
+coverage/
+*.log
+*.zip
+/dist/
+/tmp/
+
+# Les seuls médias d'exemple sont intégrés dans assets/exemples.js.
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+!/assets/gen-metaclean.png
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.[wW][eE][bB][mM]
+
+# Paramètres personnels et secrets
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.agents/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~
+*.swp

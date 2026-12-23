@@ -1,0 +1,37 @@
+@use '../foundation/mixins' as *;
+
+@layer components {
+  .input-wrapper, .standalone-input {
+    min-width: 0;
+    background: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    height: 48px;
+    padding-inline: var(--space-4);
+    &:focus-within { @include inset-focus; }
+  }
+  .input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    svg { color: var(--color-dim); width: 18px; height: 18px; }
+    &:focus-within svg { color: var(--color-accent); }
+    input {
+      min-width: 0;
+      flex: 1;
+      height: 100%;
+      background: none;
+      border: none;
+      outline: none;
+      padding: 0;
+      &::placeholder { opacity: 1; color: var(--color-dim); }
+    }
+  }
+  .standalone-input {
+    cursor: pointer;
+    text-overflow: ellipsis;
+    padding-right: 10px;
+    option { color: var(--color-text); background: var(--color-panel-solid); }
+  }
+  @media (max-width: 700px) { .input-wrapper input, .standalone-input { font-size: 16px; } }
+}
